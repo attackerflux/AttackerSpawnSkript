@@ -1,0 +1,26 @@
+command /setspawn: # USE THIS TO SET SPAWN, OP ONLY
+    permission: op
+    trigger:
+        set {spawn} to player's location 
+
+
+command /spawn: # no permission requred
+    trigger:
+        send "&bᴛᴇʟᴇᴘᴏʀᴛɪɴɢ ᴛᴏ ꜱᴘᴀᴡɴ ɪɴ 3 ꜱᴇᴄᴏɴᴅꜱ. &cᴅᴏ ɴᴏᴛ ᴍᴏᴠᴇ." to player
+        send action bar "&bᴛᴇʟᴇᴘᴏʀᴛɪɴɢ ᴛᴏ ꜱᴘᴀᴡɴ ɪɴ 3 ꜱᴇᴄᴏɴᴅꜱ. &cᴅᴏ ɴᴏᴛ ᴍᴏᴠᴇ." to player 
+        set {_loc} to location of player
+        wait 1 second
+        if block at {_loc} is not block at location of player:
+            send "&cᴛᴇʟᴇᴘᴏʀᴛ ᴄᴀɴᴄᴇʟʟᴇᴅ, ʏᴏᴜ ᴍᴏᴠᴇᴅ!" to player
+            stop
+        wait 1 second
+        if block at {_loc} is not block at location of player:
+            send "&cᴛᴇʟᴇᴘᴏʀᴛ ᴄᴀɴᴄᴇʟʟᴇᴅ, ʏᴏᴜ ᴍᴏᴠᴇᴅ!" to player
+            stop
+        wait 1 second
+        if block at {_loc} is not block at location of player:
+            send "&cᴛᴇʟᴇᴘᴏʀᴛ ᴄᴀɴᴄᴇʟʟᴇᴅ, ʏᴏᴜ ᴍᴏᴠᴇᴅ!" to player
+            stop
+        teleport player to {spawn}
+        send "&bᴛᴇʟᴇᴘᴏʀᴛᴇᴅ ᴛᴏ ꜱᴘᴀᴡɴ." to player
+        send action bar "&bᴛᴇʟᴇᴘᴏʀᴛᴇᴅ ᴛᴏ ꜱᴘᴀᴡɴ." to player
